@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecurePass | Password Generator</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+      <!-- Branding -->
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fas fa-key"></i>
+        </div>
+        <span class="brand-name">SecurePass</span>
+      </div>
+
+      <!-- Main Card -->
+      <div class="card">
+        <div class="card-glow"></div>
+
+        <!-- Header -->
+        <header class="header">
+          <h1>Password Generator</h1>
+          <p>Generate cryptographically secure passwords</p>
+        </header>
+
+        <!-- Password Output -->
+        <div class="password-section">
+          <div class="password-container">
+            <div class="password-field">
+              <i class="fas fa-lock field-icon"></i>
+              <input
+                type="text"
+                id="passwordOutput"
+                readonly
+                placeholder="Click generate to create password"
+                spellcheck="false"
+              />
+            </div>
+            <button
+              id="copyBtn"
+              class="btn-icon copy-btn"
+              title="Copy to clipboard"
+              disabled
+            >
+              <i class="fas fa-copy"></i>
+              <span class="btn-tooltip">Copy</span>
+            </button>
+            <button
+              id="regenerateBtn"
+              class="btn-icon regenerate-btn"
+              title="Generate new"
+              disabled
+            >
+              <i class="fas fa-arrows-rotate"></i>
+              <span class="btn-tooltip">Regenerate</span>
+            </button>
+          </div>
+          <div id="copyFeedback" class="feedback">
+            <i class="fas fa-circle-check"></i>
+            <span>Copied to clipboard</span>
+          </div>
+        </div>
+
+        <!-- Configuration -->
+        <div class="config-section">
+          <!-- Strength Selection -->
+          <div class="config-group">
+            <div class="config-label">
+              <i class="fas fa-shield-halved"></i>
+              <span>Security Level</span>
+            </div>
+            <div class="strength-options">
+              <label class="strength-option">
+                <input type="radio" name="strength" value="weak" />
+                <div class="option-card">
+                  <i class="fas fa-unlock"></i>
+                  <span class="option-title">Basic</span>
+                  <span class="option-desc">A-Z, a-z</span>
+                </div>
+              </label>
+              <label class="strength-option">
+                <input type="radio" name="strength" value="strong" checked />
+                <div class="option-card">
+                  <i class="fas fa-lock"></i>
+                  <span class="option-title">Strong</span>
+                  <span class="option-desc">A-Z, a-z, 0-9</span>
+                </div>
+              </label>
+              <label class="strength-option">
+                <input type="radio" name="strength" value="very strong" />
+                <div class="option-card">
+                  <i class="fas fa-shield"></i>
+                  <span class="option-title">Maximum</span>
+                  <span class="option-desc">All characters</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Length Control -->
+          <div class="config-group">
+            <div class="config-label">
+              <i class="fas fa-text-width"></i>
+              <span>Password Length</span>
+            </div>
+            <div class="length-control">
+              <button type="button" id="decreaseBtn" class="length-btn">
+                <i class="fas fa-minus"></i>
+              </button>
+              <div class="length-display">
+                <span id="lengthValue">16</span>
+                <span class="length-unit">characters</span>
+              </div>
+              <button type="button" id="increaseBtn" class="length-btn">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+            <div class="length-presets">
+              <button type="button" class="preset-btn" data-length="8">
+                8
+              </button>
+              <button type="button" class="preset-btn" data-length="12">
+                12
+              </button>
+              <button type="button" class="preset-btn active" data-length="16">
+                16
+              </button>
+              <button type="button" class="preset-btn" data-length="24">
+                24
+              </button>
+              <button type="button" class="preset-btn" data-length="32">
+                32
+              </button>
+            </div>
+          </div>
+
+          <!-- Strength Meter -->
+          <div class="strength-meter">
+            <div class="meter-bar">
+              <div id="meterFill" class="meter-fill"></div>
+            </div>
+            <div class="meter-info">
+              <span id="meterLabel" class="meter-label">Strong Security</span>
+              <span id="meterDetail" class="meter-detail"
+                >Letters & Numbers</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button id="generateBtn" class="btn-generate">
+          <span class="btn-content">
+            <i class="fas fa-wand-magic-sparkles"></i>
+            <span>Generate Password</span>
+          </span>
+          <span class="btn-shine"></span>
+        </button>
+
+        <!-- Footer Info -->
+        <footer class="footer">
+          <div class="footer-item">
+            <i class="fas fa-microchip"></i>
+            <span>Client-side generation</span>
+          </div>
+          <div class="footer-divider"></div>
+          <div class="footer-item">
+            <i class="fas fa-shield-halved"></i>
+            <span>Crypto API secured</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
